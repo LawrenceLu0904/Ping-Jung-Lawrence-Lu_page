@@ -1,4 +1,16 @@
 [[news]]
+date = "Dec 2026"
+content = "Presenting **LFPformer** at the NeurIPS 2026 main conference (Dec 10) and **LFP2Gene** at the Foundation Models for the Brain and Body workshop (Dec 12) in Sydney, Australia 🇦🇺"
+
+[[news]]
+date = "Sep 2026"
+content = "**LFP2Gene**, my first-author work on recovering local molecular composition from LFP, was accepted to the **Foundation Models for the Brain and Body** workshop at NeurIPS 2026 🧬"
+
+[[news]]
+date = "Sep 2026"
+content = "**LFPformer** was accepted to the **NeurIPS 2026** main conference 🎉"
+
+[[news]]
 date = "Jul 2026"
 content = "Started as a Research Assistant at the Neuroinformatics Lab (NYU VIDA)."
 

@@ -28,6 +28,8 @@ export interface Publication {
   url?: string;
   code?: string;
   pdfUrl?: string;
+  /** Button label for pdfUrl — e.g. "PDF" for papers, "Poster" for posters. */
+  pdfLabel?: string;
   tags: string[];
   keywords?: string[];
   type: PublicationType;

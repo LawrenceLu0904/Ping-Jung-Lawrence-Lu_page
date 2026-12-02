@@ -85,6 +85,7 @@ export function parseBibTeX(bibtexContent: string): Publication[] {
       url: tags.url,
       code: tags.code,
       pdfUrl: tags.poster || tags.pdf,
+      pdfLabel: tags.poster ? 'Poster' : (tags.pdf ? 'PDF' : undefined),
       abstract: cleanBibTeXString(tags.abstract),
       description: cleanBibTeXString(tags.description || tags.note),
       selected,

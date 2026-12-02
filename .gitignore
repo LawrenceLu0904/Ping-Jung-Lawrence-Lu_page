@@ -45,3 +45,5 @@ next-env.d.ts
 
 # private / unpublished work (e.g. papers under double-blind review)
 work/
+# CV source PDF: contains phone number + details not meant for the site
+public/CV/

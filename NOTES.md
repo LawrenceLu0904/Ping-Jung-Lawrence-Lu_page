@@ -11,7 +11,6 @@ Last updated: December 2, 2026
 
 | Page | File | Issue |
 |---|---|---|
-| `/cv` | `content/cv.md` | Entirely fake: "University of Example", "Prof. Advisor One", "French (Fluent)" |
 | `/awards` | `content/awards.toml` | Four "Example Award" cards |
 | Profile | `content/config.toml` → `orcid` | Links to `orcid.org` homepage, not a real iD |
 
@@ -26,6 +25,13 @@ Last updated: December 2, 2026
   mentioned. Add back if still accurate.
 - **Example blog posts** — `content/blog/` still has 3 demo posts
   (welcome, gradient descent, Monte Carlo notebook). Remove once real posts exist.
+- **Degree name mismatch** — `cv.md` says "M.S. in Computer Engineering" (from the
+  CV PDF); `bio.md` says "M.S. in Electrical and Computer Engineering". Pick one.
+- **Cosyne author list** — the CV PDF marks Tianxiao He* and Malhar Patel* as equal
+  contribution and omits Eden Wu; `publications.bib` has no stars and includes
+  Eden Wu (taken from the poster itself). Confirm which is right.
+- **Downloadable CV** — no PDF is linked from `/cv`. If one is wanted, it needs a
+  redacted version (see "Private files" below).
 
 ---
 
@@ -40,6 +46,11 @@ advisors, personal note.
 - Decoding Anatomical Structure — Cosyne 2026 poster (earlier version of the work)
 
 **Teaching** — TA for Neuroinformatics (CS-GY 9223 / CS-UY 3943), Spring 2026.
+
+**CV** — real content as of Dec 2026: M.S., three research positions
+(Neuroinformatics, Flinker, VMIL/REACTIV), teaching, Caloudi internship, VIP
+service, publications, skills. **Undergrad is deliberately omitted** at
+Lawrence's request — don't add it back.
 
 **Blog** — file-based, supports Markdown *and* Jupyter notebooks, with LaTeX math
 (KaTeX), code highlighting, tags, and reading time.
@@ -137,3 +148,8 @@ Cloudflare Pages limit: **25 MiB per file** (LFPformer PDF is ~21 MiB).
 
 `work/` is gitignored — it holds unpublished/in-review material. Keep anything
 not yet public there, not in `public/`.
+
+`public/CV/` is also gitignored. The source CV PDF there contains a **mobile phone
+number** and the **undergrad degree**, neither of which belongs on the site.
+Anything under `public/` is served publicly, so don't commit that folder. To offer
+a downloadable CV, export a redacted PDF to `public/papers/` instead.

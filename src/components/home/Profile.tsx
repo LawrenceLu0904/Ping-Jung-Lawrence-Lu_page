@@ -248,7 +248,7 @@ export default function Profile({ author, social, features, researchInterests }:
                                         >
                                             <div className="text-center">
                                                 <div className="flex items-center justify-center space-x-2 mb-1">
-                                                    <p className="font-semibold">Work Address</p>
+                                                    <p className="font-semibold">{social.location_details?.length ? 'Work Address' : 'Location'}</p>
                                                     {!isAddressPinned && (
                                                         <div className="flex items-center space-x-0.5 text-xs text-neutral-400 opacity-60">
                                                             <Pin className="h-2.5 w-2.5" />
@@ -256,11 +256,15 @@ export default function Profile({ author, social, features, researchInterests }:
                                                         </div>
                                                     )}
                                                 </div>
-                                                {social.location_details?.map((line, i) => (
-                                                    <p key={i} className="break-words">{line}</p>
-                                                ))}
-                                                <div className="mt-2 flex flex-col space-y-2 sm:flex-row sm:space-y-0 sm:space-x-2 justify-center">
-                                                    {social.location_url && (
+                                                {social.location_details?.length ? (
+                                                    social.location_details.map((line, i) => (
+                                                        <p key={i} className="break-words">{line}</p>
+                                                    ))
+                                                ) : (
+                                                    <p className="break-words">{social.location}</p>
+                                                )}
+                                                {social.location_url && (
+                                                    <div className="mt-2 flex flex-col space-y-2 sm:flex-row sm:space-y-0 sm:space-x-2 justify-center">
                                                         <a
                                                             href={social.location_url}
                                                             target="_blank"
@@ -270,8 +274,8 @@ export default function Profile({ author, social, features, researchInterests }:
                                                             <MapPinIcon className="h-4 w-4" />
                                                             <span>Google Map</span>
                                                         </a>
-                                                    )}
-                                                </div>
+                                                    </div>
+                                                )}
 
                                             </div>
                                             <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-neutral-800"></div>

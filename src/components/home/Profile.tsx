@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import {
@@ -28,6 +28,15 @@ const OrcidIcon = ({ className }: { className?: string }) => (
     </svg>
 );
 
+const LIKE_ENDPOINT = '/api/like';
+const LIKE_STORAGE_KEY = 'prism-site-user-liked';
+// Set once and never cleared, so toggling the button off and on again cannot
+// add a second count for the same browser.
+const LIKE_COUNTED_KEY = 'prism-site-like-counted';
+// Pre-dates the counter, when the button was cosmetic. Honoured so returning
+// visitors keep their "Liked" state instead of seeing the button reset.
+const LEGACY_LIKE_KEY = 'jiale-website-user-liked';
+
 interface ProfileProps {
     author: SiteConfig['author'];
     social: SiteConfig['social'];
@@ -38,6 +47,9 @@ interface ProfileProps {
 export default function Profile({ author, social, features, researchInterests }: ProfileProps) {
 
     const [hasLiked, setHasLiked] = useState(false);
+    const [likeCount, setLikeCount] = useState<number | null>(null);
+    // Monotonic id of the newest like request; older responses are discarded.
+    const likeRequestSeq = useRef(0);
     const [showThanks, setShowThanks] = useState(false);
     const [showAddress, setShowAddress] = useState(false);
     const [isAddressPinned, setIsAddressPinned] = useState(false);
@@ -59,28 +71,65 @@ export default function Profile({ author, social, features, researchInterests }:
         return () => clearInterval(id);
     }, [photos.length]);
 
-    // Check local storage for user's like status
+    // Restore this visitor's like state, then fetch the running total.
+    // The total stays null if the API is unreachable (e.g. `next dev`, where
+    // Pages Functions don't run), and the button simply hides the count.
     useEffect(() => {
         if (!features.enable_likes) return;
 
-        const userHasLiked = localStorage.getItem('jiale-website-user-liked');
-        if (userHasLiked === 'true') {
+        if (localStorage.getItem(LIKE_STORAGE_KEY) === 'true') {
             setHasLiked(true);
+        } else if (localStorage.getItem(LEGACY_LIKE_KEY) === 'true') {
+            setHasLiked(true);
+            localStorage.setItem(LIKE_STORAGE_KEY, 'true');
+            localStorage.removeItem(LEGACY_LIKE_KEY);
         }
+
+        const seq = ++likeRequestSeq.current;
+        fetch(LIKE_ENDPOINT)
+            .then((res) => (res.ok ? res.json() : null))
+            .then((data) => {
+                // A click can resolve before this does; don't let the
+                // pre-click total overwrite the fresher one.
+                if (seq !== likeRequestSeq.current) return;
+                if (typeof data?.total === 'number') setLikeCount(data.total);
+            })
+            .catch(() => {
+                /* offline or no API: leave the count hidden */
+            });
     }, [features.enable_likes]);
 
     const handleLike = () => {
-        const newLikedState = !hasLiked;
-        setHasLiked(newLikedState);
+        const liked = !hasLiked;
+        setHasLiked(liked);
 
-        if (newLikedState) {
-            localStorage.setItem('jiale-website-user-liked', 'true');
+        if (liked) {
+            localStorage.setItem(LIKE_STORAGE_KEY, 'true');
             setShowThanks(true);
             setTimeout(() => setShowThanks(false), 2000);
         } else {
-            localStorage.removeItem('jiale-website-user-liked');
+            localStorage.removeItem(LIKE_STORAGE_KEY);
             setShowThanks(false);
         }
+
+        // The total counts distinct browsers, so it moves only on the first
+        // like from this one. Un-liking and liking again is visual only, and
+        // the server has no `unlike` to call.
+        if (!liked || localStorage.getItem(LIKE_COUNTED_KEY) === 'true') return;
+        localStorage.setItem(LIKE_COUNTED_KEY, 'true');
+
+        setLikeCount((prev) => (prev === null ? prev : prev + 1));
+
+        const seq = ++likeRequestSeq.current;
+        fetch(LIKE_ENDPOINT, { method: 'POST' })
+            .then((res) => (res.ok ? res.json() : null))
+            .then((data) => {
+                if (seq !== likeRequestSeq.current) return;
+                if (typeof data?.total === 'number') setLikeCount(data.total);
+            })
+            .catch(() => {
+                /* the optimistic count stands; it refreshes on next load */
+            });
     };
 
     const socialLinks = [
@@ -401,7 +450,10 @@ export default function Profile({ author, social, features, researchInterests }:
                             ) : (
                                 <HeartIcon className="h-4 w-4" />
                             )}
-                            <span>{hasLiked ? 'Liked' : 'Like'}</span>
+                            <span>
+                                {hasLiked ? 'Liked' : 'Like'}
+                                {likeCount !== null && ` · ${likeCount}`}
+                            </span>
                         </motion.button>
 
                         {/* Thanks bubble */}

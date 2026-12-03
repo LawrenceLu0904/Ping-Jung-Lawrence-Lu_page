@@ -152,6 +152,79 @@ and will corrupt each other.
 
 Cloudflare Pages limit: **25 MiB per file** (LFPformer PDF is ~21 MiB).
 
+## Likes and visitor data
+
+### What the like button does
+`functions/api/like.ts` is a Cloudflare Pages Function backing the button with a
+real counter. It stores, in a KV namespace, one JSON blob: a running total, a
+count per ISO country code, and the last 100 click timestamps. It stores **no IP
+addresses and no identifiers**, so there is no personal data to disclose, and the
+button cannot tell you *who* liked the page — only how many, and from which
+countries. Identifying individual visitors would require a login or
+fingerprinting; neither is set up and neither is worth it here.
+
+### One-time Cloudflare setup (required, or the count stays hidden)
+1. **Workers & Pages → KV → Create a namespace**, name it e.g. `prism-likes`.
+2. Open the Pages project → **Settings → Bindings → Add → KV namespace**.
+   Variable name **must** be `LIKES`. Bind it for Production *and* Preview.
+3. Optional, to read the country breakdown: **Settings → Variables and Secrets**,
+   add a secret `LIKES_STATS_TOKEN` set to a long random string.
+4. Redeploy. Bindings only attach on a new deployment.
+
+Until step 2 is done the API returns HTTP 503 and the button silently hides the
+count, behaving exactly as it did before.
+
+### Reading the stats
+- `GET /api/like` → `{"total": N}`, public, this is what the button calls.
+- `GET /api/like` with an `X-Stats-Token` header → full breakdown with countries
+  and recent timestamps. Returns 404 for a wrong token, and also 404 if no token
+  is configured, so the breakdown is never open by default. The token goes in a
+  header, not the query string, to keep it out of Cloudflare's request logs and
+  browser history:
+
+```sh
+curl -H "X-Stats-Token: <your token>" https://<your-site>/api/like
+```
+
+### Visitor analytics (separate, and more useful)
+For where visitors actually come from, turn on **Cloudflare Web Analytics**
+(Pages project → Analytics). Free, cookieless, no code, and it covers every
+visitor rather than only the few who click a button: page views, top pages,
+countries, referrers. The like counter is a vanity number; this is the real data.
+
+### Design decisions worth keeping
+- **The count only goes up.** There is no server-side `unlike`. With no record of
+  who liked, an unauthenticated caller could otherwise loop `unlike` and zero the
+  single KV blob with no backup. Un-liking is client-side only, so the button
+  toggles but the total holds.
+- **One count per browser**, guarded by a `prism-site-like-counted` localStorage
+  flag that is set once and never cleared, so toggling off and on cannot add a
+  second count.
+- `readStats` returns a fresh object from a factory, never a spread of a
+  module-level constant: a spread copies the nested `countries`/`recent`
+  references, and since handlers mutate them, one request's counts would leak
+  into the next request in the same isolate.
+
+### Known limits
+- KV has no atomic increment, so the counter is read-modify-write; simultaneous
+  clicks can lose a count. Exact counting would need D1 or a Durable Object.
+- Nothing stops someone scripting POSTs to inflate the total. Acceptable for a
+  personal site; a real fix needs rate limiting or a signed token. Inflation is
+  additive noise, which is why `unlike` was removed and this was not.
+- Dedup is per browser, so a new browser or a cleared profile can like again.
+- Pages Functions do **not** run under `npm run dev`. Locally the fetch fails and
+  the count is hidden; use `npx wrangler pages dev out` to exercise the API.
+
+### Before pushing changes to the function
+`next build` does **not** type-check `functions/` (it is excluded from the root
+tsconfig, since `@cloudflare/workers-types` is not under `node_modules/@types`),
+and Cloudflare bundles Functions with esbuild, which strips types without
+checking them. A type error there would ship silently. Run:
+
+```sh
+npm run typecheck   # checks both tsconfigs
+```
+
 ## Private files
 
 `work/` is gitignored — it holds unpublished/in-review material. Keep anything

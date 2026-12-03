@@ -47,3 +47,6 @@ next-env.d.ts
 work/
 # CV source PDF: contains phone number + details not meant for the site
 public/CV/
+
+# wrangler local state
+.wrangler/

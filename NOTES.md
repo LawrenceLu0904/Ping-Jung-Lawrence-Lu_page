@@ -163,13 +163,31 @@ button cannot tell you *who* liked the page — only how many, and from which
 countries. Identifying individual visitors would require a login or
 fingerprinting; neither is set up and neither is worth it here.
 
+### Cloudflare project
+- Pages project: **`ping-jung-lawrence-lu-page`**
+- Domains: `pingjunglawrencelu.com`, `ping-jung-lawrence-lu-page.pages.dev`
+- KV namespace **`LIKES`** already created (`npx wrangler kv namespace list`
+  prints its id). Created Dec 2, 2026.
+
 ### One-time Cloudflare setup (required, or the count stays hidden)
-1. **Workers & Pages → KV → Create a namespace**, name it e.g. `prism-likes`.
-2. Open the Pages project → **Settings → Bindings → Add → KV namespace**.
-   Variable name **must** be `LIKES`. Bind it for Production *and* Preview.
+1. KV namespace: created. Note that KV moved out of "Workers & Pages" in a
+   January 2026 dashboard redesign; it now sits under **Storage & Databases → KV**,
+   or create one from the CLI with `npx wrangler kv namespace create <name>`.
+2. Pages project → **Settings → Bindings → Add → KV namespace**. Variable name
+   **must** be `LIKES`. Bind it for Production *and* Preview. Wrangler has no CLI
+   command for Pages bindings, so this step is dashboard-only.
 3. Optional, to read the country breakdown: **Settings → Variables and Secrets**,
-   add a secret `LIKES_STATS_TOKEN` set to a long random string.
-4. Redeploy. Bindings only attach on a new deployment.
+   add a secret `LIKES_STATS_TOKEN` set to a long random string. Never commit it.
+4. Redeploy. Bindings only attach on a new deployment, so an existing deployment
+   will keep returning 503.
+
+To check the wiring at any time:
+
+```sh
+curl -s https://pingjunglawrencelu.com/api/like
+# {"total":0}                                    → bound and working
+# {"error":"KV namespace \"LIKES\" is not bound"} → step 2 or 4 still pending
+```
 
 Until step 2 is done the API returns HTTP 503 and the button silently hides the
 count, behaving exactly as it did before.

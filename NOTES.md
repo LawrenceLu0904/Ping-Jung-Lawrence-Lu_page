@@ -1,76 +1,84 @@
 # Site Notes
 
-Working notes for this personal site (PRISM template). Tracks what's done,
-what's still placeholder, and how to add new content.
+Working notes for this personal site, built from the PRISM template.
+What's done, what's left, and how to add things.
 
 Last updated: December 2, 2026
 
 ---
 
-## ⚠️ Still placeholder
+## Open items
 
-| Page | File | Issue |
-|---|---|---|
-| Profile | `content/config.toml` → `orcid` | Links to `orcid.org` homepage, not a real iD |
-| (hidden) | `content/awards.toml` | Four "Example Award" cards. The nav entry is **commented out** in `config.toml`, so the page is not built or reachable. Fill the file and uncomment the nav block to bring it back. |
+**Content**
+- **ORCID** (`content/config.toml`) still points at `orcid.org`'s homepage, not a
+  real iD. Fill it in or delete the line to hide the icon.
+- **Awards** (`content/awards.toml`) still holds four "Example Award" cards. The
+  nav entry is commented out in `config.toml`, so the page isn't built or
+  reachable. Fill the file and uncomment that block to bring it back.
+- **Demo blog posts** — `content/blog/` has 3 examples (welcome, gradient descent,
+  Monte Carlo notebook). Delete them once there's a real post.
+- **Bio paragraph 3** describes the neuro-genomics work as in progress ("I am
+  working to connect..."), but LFP2Gene is published now, first author. Could be
+  reworded to match.
+- **Prof. Chinmay Hegde** was a co-advisor in the original bio and isn't mentioned
+  anymore. Add back if still accurate.
+- **Haaland photo** is still in the `avatars` carousel, though the bio now says
+  FC Barcelona.
 
-## 📌 Open questions / to confirm
+**Facts to confirm**
+- **LFPformer acceptance month** — the news item says "Sep 2026", which is a
+  guess. (LFP2Gene was confirmed: Sep 30, 2026.)
+- **Degree name** — `cv.md` says "M.S. in Computer Engineering" (from the CV PDF),
+  `bio.md` says "M.S. in Electrical and Computer Engineering". Pick one.
+- **Cosyne author list** — the CV PDF marks Tianxiao He\* and Malhar Patel\* as
+  equal contribution and omits Eden Wu. `publications.bib` has no stars and
+  includes Eden Wu, taken from the poster itself. One of them is stale.
 
-- **LFPformer acceptance month** — news item says "Sep 2026" (a guess).
-  LFP2Gene was confirmed accepted Sep 30, 2026.
-- **Bio** — the third paragraph still describes the neuro-genomics work as
-  in-progress ("I am working to connect..."), but LFP2Gene is now published
-  (first author). Consider rewording.
-- **Haaland meme photo** — still in the `avatars` carousel, though the bio now
-  says FC Barcelona. Swap or drop if the mismatch bugs you.
-- **Prof. Chinmay Hegde** — was a co-advisor in the original bio; currently not
-  mentioned. Add back if still accurate.
-- **Example blog posts** — `content/blog/` still has 3 demo posts
-  (welcome, gradient descent, Monte Carlo notebook). Remove once real posts exist.
-- **Degree name mismatch** — `cv.md` says "M.S. in Computer Engineering" (from the
-  CV PDF); `bio.md` says "M.S. in Electrical and Computer Engineering". Pick one.
-- **Cosyne author list** — the CV PDF marks Tianxiao He* and Malhar Patel* as equal
-  contribution and omits Eden Wu; `publications.bib` has no stars and includes
-  Eden Wu (taken from the poster itself). Confirm which is right.
-- **Downloadable CV** — no PDF is linked from `/cv`. If one is wanted, it needs a
-  redacted version (see "Private files" below).
+**Maybe**
+- **Downloadable CV** — nothing is linked from `/cv`. Would need a redacted PDF
+  first; see [Private files](#private-files).
+- **Cloudflare Web Analytics** (Pages project → Analytics) — free, cookieless, no
+  code, and it reports page views, top pages, countries and referrers for *every*
+  visitor. Better than the like counter for "who's finding my site".
 
 ---
 
-## ✅ Current state
+## Current state
 
 **About** — photo carousel (4 images), Research Assistant status, bio with linked
-advisors, personal note.
+and bolded advisors, personal note.
 
-**Publications** (`content/publications.bib`):
+**Research interests** (`content/about.toml`) — five chips, worded so each is
+backed by published work. "Neuro-genomics & Molecular Decoding" replaced
+"...for Medicine & Drug Discovery" because the papers don't demonstrate the
+therapeutic half; that ambition lives in the bio prose instead.
+
+**Publications** (`content/publications.bib`)
 - LFPformer — NeurIPS 2026 main conference (2nd author, equal contribution)
-- LFP2Gene — NeurIPS 2026 Foundation Models for the Brain and Body workshop (first author)
+- LFP2Gene — NeurIPS 2026 Foundation Models for the Brain and Body workshop
+  (first author)
 - Decoding Anatomical Structure — Cosyne 2026 poster (earlier version of the work)
-
-**Teaching** — TA for Neuroinformatics (CS-GY 9223 / CS-UY 3943), Spring 2026.
 
 **CV** — real content as of Dec 2026: M.S., three research positions
 (Neuroinformatics, Flinker, VMIL/REACTIV), teaching, Caloudi internship, VIP
-service, publications, skills. **Undergrad is deliberately omitted** at
-Lawrence's request — don't add it back.
+service, publications, skills. **The undergrad degree is deliberately omitted at
+Lawrence's request. Don't add it back.**
 
-**Blog** — file-based, supports Markdown *and* Jupyter notebooks, with LaTeX math
+**Teaching** — TA for Neuroinformatics (CS-GY 9223 / CS-UY 3943), Spring 2026.
+
+**Blog** — file-based, takes Markdown *and* Jupyter notebooks, with LaTeX math
 (KaTeX), code highlighting, tags, and reading time.
 
-**Research interests** (`content/about.toml`) — five chips. Deliberately worded so
-each is backed by published work; "Neuro-genomics & Molecular Decoding" replaced
-"...for Medicine & Drug Discovery" because the papers don't demonstrate the
-therapeutic half. That ambition lives in the bio prose instead.
-
-**Navigation** — About, Publications, Teaching, Blog, CV. Services was replaced by
-Blog; Awards is commented out.
+**Navigation** — About, Publications, Teaching, Blog, CV. Services became Blog;
+Awards is commented out.
 
 ---
 
 ## How to add content
 
 ### Blog post (Markdown)
-Create `content/blog/YYYY-MM-DD-slug.md`:
+Create `content/blog/YYYY-MM-DD-slug.md`. The filename becomes the URL slug, and
+`draft: true` hides a post.
 
 ```markdown
 ---
@@ -84,29 +92,28 @@ draft: false
 Body. Inline math $a^2+b^2=c^2$ and display math both work.
 ```
 
-The filename becomes the URL slug. `draft: true` hides it.
-
 ### Blog post (Jupyter notebook)
-1. Write the notebook and **run all cells** (outputs are read from the file;
-   nothing is executed at build time).
-2. Make the **first cell a Raw cell** containing the same `---` YAML frontmatter.
+1. Write the notebook and **run all cells**. Outputs are read from the file;
+   nothing is executed at build time.
+2. Make the **first cell a Raw cell** holding the same `---` YAML frontmatter.
 3. Drop the `.ipynb` into `content/blog/`.
 
-Renders markdown cells, code, stdout/stderr, matplotlib plots, pandas tables,
-and error tracebacks.
+Renders markdown cells, code, stdout/stderr, matplotlib plots, pandas tables, and
+error tracebacks.
 
 ### Publication
-Add an entry to `content/publications.bib`. Supported custom fields:
+Add an entry to `content/publications.bib`. Your name is highlighted
+automatically by matching `author.name` in `config.toml`. Custom fields:
 
-- `selected = {true}` — also show on the homepage
-- `preview = {thumb.png}` — thumbnail, loaded from `public/papers/`
-- `pdf = {/papers/file.pdf}` — renders a **PDF** button
-- `poster = {/papers/file.pdf}` — renders a **Poster** button
-- `url = {...}` — renders an **OpenReview** button
-- `code = {...}` — renders a **Code** button
-- `*` after an author name — equal contribution (shows a superscript `*`)
-
-Your name is highlighted automatically by matching `author.name` in `config.toml`.
+| Field | Effect |
+|---|---|
+| `selected = {true}` | also show on the homepage |
+| `preview = {thumb.png}` | thumbnail, loaded from `public/papers/` |
+| `pdf = {/papers/f.pdf}` | renders a **PDF** button |
+| `poster = {/papers/f.pdf}` | renders a **Poster** button |
+| `url = {...}` | renders an **OpenReview** button |
+| `code = {...}` | renders a **Code** button |
+| `*` after an author name | equal contribution, shows a superscript `*` |
 
 To make a thumbnail from a paper PDF (4:3 crop of the first page):
 
@@ -120,17 +127,18 @@ pix.save("public/papers/paper.png")
 ```
 
 ### Profile photo
-Drop the image in `public/`, then add its path to `avatars` in `content/config.toml`:
+Drop the image in `public/`, then add its path to `avatars` in
+`content/config.toml`. Auto-crossfades every 4s; clicking the left or right of
+the photo switches it.
 
 ```toml
 avatars = ["/Lawrence.jpeg", "/Lawrence_tennis.jpeg"]
 ```
 
-Auto-crossfades every 4s; click the left/right of the photo to switch.
-Keep images small (resize large ones — a 256px avatar doesn't need 6 MB).
+Resize big images first. A 256px avatar doesn't need 6 MB.
 
 ### News
-Edit `content/news.toml`. Supports markdown (`**bold**`, links):
+Edit `content/news.toml`. Markdown works (`**bold**`, links).
 
 ```toml
 [[news]]
@@ -142,113 +150,97 @@ content = "**Thing** happened 🎉"
 
 ## Deploy
 
-Push to `main` → Cloudflare Pages runs `npm run build` and serves `out/`.
-`out/` is gitignored; Cloudflare builds it. **Run `npm run build` locally before
-pushing** — if the build fails, the deploy fails silently and the live site stays
-on the old version.
+Push to `main`; Cloudflare Pages runs `npm run build` and serves `out/`. `out/` is
+gitignored and built by Cloudflare, never committed.
 
-Don't run `npm run build` while `npm run dev` is running — they share `.next`
-and will corrupt each other.
+Before pushing:
 
-Cloudflare Pages limit: **25 MiB per file** (LFPformer PDF is ~21 MiB).
+```sh
+npm run build      # a failed build means a silently failed deploy,
+                   # and the live site stays on the old version
+npm run typecheck  # only if functions/ changed, see below
+```
 
-## Likes and visitor data
-
-### What the like button does
-`functions/api/like.ts` is a Cloudflare Pages Function backing the button with a
-real counter. It stores, in a KV namespace, one JSON blob: a running total, a
-count per ISO country code, and the last 100 click timestamps. It stores **no IP
-addresses and no identifiers**, so there is no personal data to disclose, and the
-button cannot tell you *who* liked the page — only how many, and from which
-countries. Identifying individual visitors would require a login or
-fingerprinting; neither is set up and neither is worth it here.
+Gotchas:
+- **Never run `npm run build` while `npm run dev` is running.** They share
+  `.next` and corrupt each other. Kill dev, `rm -rf .next`, then build.
+- **Cloudflare Pages caps files at 25 MiB.** The LFPformer PDF is ~21 MiB.
+- `next build` does **not** type-check `functions/`: it's excluded from the root
+  tsconfig (because `@cloudflare/workers-types` isn't under `node_modules/@types`),
+  and Cloudflare bundles Functions with esbuild, which strips types without
+  checking them. A type error there would ship silently, so run `npm run
+  typecheck`, which covers both tsconfigs.
 
 ### Cloudflare project
-- Pages project: **`ping-jung-lawrence-lu-page`**
-- Domains: `pingjunglawrencelu.com`, `ping-jung-lawrence-lu-page.pages.dev`
-- KV namespace **`LIKES`** already created (`npx wrangler kv namespace list`
-  prints its id). Created Dec 2, 2026.
+- Pages project **`ping-jung-lawrence-lu-page`**, Git-integrated.
+- Domains: `pingjunglawrencelu.com`, `ping-jung-lawrence-lu-page.pages.dev`.
+- KV namespace **`LIKES`** (`npx wrangler kv namespace list` prints its id).
+- Secret `LIKES_STATS_TOKEN` is set in the dashboard, not in the repo.
 
-### One-time Cloudflare setup (required, or the count stays hidden)
-1. KV namespace: created. Note that KV moved out of "Workers & Pages" in a
-   January 2026 dashboard redesign; it now sits under **Storage & Databases → KV**,
-   or create one from the CLI with `npx wrangler kv namespace create <name>`.
-2. Pages project → **Settings → Bindings → Add → KV namespace**. Variable name
-   **must** be `LIKES`. Bind it for Production *and* Preview. Wrangler has no CLI
-   command for Pages bindings, so this step is dashboard-only.
-3. Optional, to read the country breakdown: **Settings → Variables and Secrets**,
-   add a secret `LIKES_STATS_TOKEN` set to a long random string. Never commit it.
-4. Redeploy. Bindings only attach on a new deployment, so an existing deployment
-   will keep returning 503.
+---
 
-To check the wiring at any time:
+## Like counter
+
+`functions/api/like.ts` is a Cloudflare Pages Function backing the like button.
+It keeps one JSON blob in KV: a running total, a count per ISO country code, and
+the last 100 click timestamps.
+
+It stores **no IP addresses and no identifiers**, so there's no personal data to
+protect and no privacy notice needed. The ceiling is therefore "4 likes, from
+Taiwan, Germany and the US" — it can never tell you *who*. That would need a
+login or fingerprinting, and neither is worth it here.
+
+### Reading the stats
 
 ```sh
 curl -s https://pingjunglawrencelu.com/api/like
-# {"total":0}                                    → bound and working
-# {"error":"KV namespace \"LIKES\" is not bound"} → step 2 or 4 still pending
+# {"total":4}  public, this is what the button calls
+
+curl -s -H "X-Stats-Token: <token>" https://pingjunglawrencelu.com/api/like
+# {"total":4,"countries":{"TW":2,"DE":1,"US":1},"recent":["2026-12-..."]}
 ```
 
-Until step 2 is done the API returns HTTP 503 and the button silently hides the
-count, behaving exactly as it did before.
+The token goes in a header rather than the query string so it stays out of
+Cloudflare's request logs and browser history, and it's compared in constant
+time. A wrong token returns 404, and so does any token when none is configured,
+so the breakdown is never open by default.
 
-### Reading the stats
-- `GET /api/like` → `{"total": N}`, public, this is what the button calls.
-- `GET /api/like` with an `X-Stats-Token` header → full breakdown with countries
-  and recent timestamps. Returns 404 for a wrong token, and also 404 if no token
-  is configured, so the breakdown is never open by default. The token goes in a
-  header, not the query string, to keep it out of Cloudflare's request logs and
-  browser history:
+To reset the counter: `npx wrangler kv key delete stats --namespace-id <id>
+--remote`. Allow ~60s for the change to propagate.
 
-```sh
-curl -H "X-Stats-Token: <your token>" https://<your-site>/api/like
-```
+### Why it works the way it does
+- **The count only goes up.** There's no server-side `unlike`: with no record of
+  who liked, anyone could loop `unlike` and zero the single KV blob, which has no
+  backup. Un-liking is client-side, so the button toggles but the total holds.
+  Inflation is recoverable noise; deletion isn't.
+- **One count per browser**, via a `prism-site-like-counted` localStorage flag
+  that's set once and never cleared, so toggling off and on can't double-count.
+- **`readStats` builds each result from a factory**, never a spread of a
+  module-level constant. A spread copies the nested `countries`/`recent`
+  *references*, and the handlers mutate them, so one request's counts leaked into
+  the next request in the same isolate.
 
-### Visitor analytics (separate, and more useful)
-For where visitors actually come from, turn on **Cloudflare Web Analytics**
-(Pages project → Analytics). Free, cookieless, no code, and it covers every
-visitor rather than only the few who click a button: page views, top pages,
-countries, referrers. The like counter is a vanity number; this is the real data.
-
-### Design decisions worth keeping
-- **The count only goes up.** There is no server-side `unlike`. With no record of
-  who liked, an unauthenticated caller could otherwise loop `unlike` and zero the
-  single KV blob with no backup. Un-liking is client-side only, so the button
-  toggles but the total holds.
-- **One count per browser**, guarded by a `prism-site-like-counted` localStorage
-  flag that is set once and never cleared, so toggling off and on cannot add a
-  second count.
-- `readStats` returns a fresh object from a factory, never a spread of a
-  module-level constant: a spread copies the nested `countries`/`recent`
-  references, and since handlers mutate them, one request's counts would leak
-  into the next request in the same isolate.
-
-### Known limits
-- KV has no atomic increment, so the counter is read-modify-write; simultaneous
+### Limits
+- KV has no atomic increment, so this is read-modify-write and simultaneous
   clicks can lose a count. Exact counting would need D1 or a Durable Object.
-- Nothing stops someone scripting POSTs to inflate the total. Acceptable for a
-  personal site; a real fix needs rate limiting or a signed token. Inflation is
-  additive noise, which is why `unlike` was removed and this was not.
+- Nothing stops someone scripting POSTs to inflate the total. Fine for a personal
+  site; a real fix needs rate limiting or a signed token.
 - Dedup is per browser, so a new browser or a cleared profile can like again.
-- Pages Functions do **not** run under `npm run dev`. Locally the fetch fails and
-  the count is hidden; use `npx wrangler pages dev out` to exercise the API.
+- Pages Functions don't run under `npm run dev` — the fetch fails and the button
+  just hides the count. Use `npx wrangler pages dev out` to exercise the API.
+- A 503 (`KV namespace "LIKES" is not bound`) means the binding is missing, or a
+  deploy predates it. Bindings attach only at deploy time, so redeploy after
+  adding one. Wrangler has no CLI command for Pages bindings; that step is
+  dashboard-only, under Settings → Bindings.
 
-### Before pushing changes to the function
-`next build` does **not** type-check `functions/` (it is excluded from the root
-tsconfig, since `@cloudflare/workers-types` is not under `node_modules/@types`),
-and Cloudflare bundles Functions with esbuild, which strips types without
-checking them. A type error there would ship silently. Run:
-
-```sh
-npm run typecheck   # checks both tsconfigs
-```
+---
 
 ## Private files
 
-`work/` is gitignored — it holds unpublished/in-review material. Keep anything
-not yet public there, not in `public/`.
+Anything under `public/` is served publicly. Keep unpublished material out of it.
 
-`public/CV/` is also gitignored. The source CV PDF there contains a **mobile phone
-number** and the **undergrad degree**, neither of which belongs on the site.
-Anything under `public/` is served publicly, so don't commit that folder. To offer
-a downloadable CV, export a redacted PDF to `public/papers/` instead.
+- **`work/`** is gitignored, for unpublished or in-review material.
+- **`public/CV/`** is gitignored. The source CV PDF there holds a **mobile phone
+  number** and the **undergrad degree**, neither of which belongs on the site. To
+  offer a downloadable CV, export a redacted PDF to `public/papers/` instead.
+- **`.wrangler/`** is gitignored: local emulator state.

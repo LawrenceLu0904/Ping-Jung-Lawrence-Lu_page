@@ -2,7 +2,7 @@
 title = "Ping-Jung(Lawrence) Lu"
 description = "Research Assistant at the Neuroinformatics Lab, NYU VIDA"
 favicon = "/favicon.svg"
-last_updated = "August 21, 2026"
+last_updated = "December 2, 2026"
 
 [author]
 name = "Ping-Jung(Lawrence) Lu"
@@ -52,11 +52,13 @@ type = "page"
 target = "teaching"
 href = "/teaching"
 
-[[navigation]]
-title = "Awards"
-type = "page"
-target = "awards"
-href = "/awards"
+# Awards tab hidden for now - content/awards.toml still has template
+# placeholder entries. Uncomment once there are real awards to list.
+# [[navigation]]
+# title = "Awards"
+# type = "page"
+# target = "awards"
+# href = "/awards"
 
 [[navigation]]
 title = "Blog"

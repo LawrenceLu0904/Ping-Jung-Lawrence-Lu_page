@@ -7,20 +7,22 @@ Last updated: December 2, 2026
 
 ---
 
-## ⚠️ Still placeholder (template content, currently live)
+## ⚠️ Still placeholder
 
 | Page | File | Issue |
 |---|---|---|
-| `/awards` | `content/awards.toml` | Four "Example Award" cards |
 | Profile | `content/config.toml` → `orcid` | Links to `orcid.org` homepage, not a real iD |
+| (hidden) | `content/awards.toml` | Four "Example Award" cards. The nav entry is **commented out** in `config.toml`, so the page is not built or reachable. Fill the file and uncomment the nav block to bring it back. |
 
 ## 📌 Open questions / to confirm
 
-- **LFPformer acceptance month** — news item currently says "Sep 2026" (a guess).
+- **LFPformer acceptance month** — news item says "Sep 2026" (a guess).
   LFP2Gene was confirmed accepted Sep 30, 2026.
 - **Bio** — the third paragraph still describes the neuro-genomics work as
   in-progress ("I am working to connect..."), but LFP2Gene is now published
   (first author). Consider rewording.
+- **Haaland meme photo** — still in the `avatars` carousel, though the bio now
+  says FC Barcelona. Swap or drop if the mismatch bugs you.
 - **Prof. Chinmay Hegde** — was a co-advisor in the original bio; currently not
   mentioned. Add back if still accurate.
 - **Example blog posts** — `content/blog/` still has 3 demo posts
@@ -55,7 +57,13 @@ Lawrence's request — don't add it back.
 **Blog** — file-based, supports Markdown *and* Jupyter notebooks, with LaTeX math
 (KaTeX), code highlighting, tags, and reading time.
 
-**Navigation** — Services tab was replaced by Blog.
+**Research interests** (`content/about.toml`) — five chips. Deliberately worded so
+each is backed by published work; "Neuro-genomics & Molecular Decoding" replaced
+"...for Medicine & Drug Discovery" because the papers don't demonstrate the
+therapeutic half. That ambition lives in the bio prose instead.
+
+**Navigation** — About, Publications, Teaching, Blog, CV. Services was replaced by
+Blog; Awards is commented out.
 
 ---
 
